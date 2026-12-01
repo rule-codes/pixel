@@ -1,0 +1,10 @@
+description: "An eight-bit pixel as a value for Swift: blue, green, red and alpha, sRGB-encoded and premultiplied, laid out as BGRA8 buffers hold it."
+topics:
+  - molecules
+  - pixel
+  - image
+  - graphics
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: molecules
