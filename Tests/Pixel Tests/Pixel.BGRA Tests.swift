@@ -39,3 +39,22 @@ extension `Pixel Tests`.`A BGRA pixel is four premultiplied bytes` {
         #expect(bytes == [1, 2, 3, 4, 5, 6, 7, 8])
     }
 }
+
+extension `Pixel Tests`.`A BGRA pixel is four premultiplied bytes` {
+    @Test func `an error names its reason: stride, size, a premultiplied pixel at its column and row, or overflow`() {
+        let errors: [Pixel.BGRA.Error] = [
+            .stride(3, needed: 4),
+            .size(10, needed: 16),
+            .premultiplied(x: 1, y: 2),
+            .overflow,
+        ]
+        #expect(Set(errors).count == 4)
+        #expect(Pixel.BGRA.Error.premultiplied(x: 1, y: 2) != .premultiplied(x: 2, y: 1))
+        #expect(Pixel.BGRA.Error.stride(3, needed: 4) != .size(3, needed: 4))
+        guard case .premultiplied(let x, let y) = errors[2] else {
+            Issue.record("Expected a premultiplied error")
+            return
+        }
+        #expect(x == 1 && y == 2)
+    }
+}
