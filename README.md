@@ -4,6 +4,13 @@ Use this package when a picture is held as eight-bit pixels in memory: a frame f
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/pixel", branch: "main")`
+- `.product(name: "Pixel", package: "pixel")`
+
 ## Products
 
 - `Pixel` (library)
